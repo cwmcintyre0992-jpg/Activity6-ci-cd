@@ -1,0 +1,32 @@
+name: Automated Lowest Number Tests
+
+on:
+  push:
+
+jobs:
+  run-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Test 1 - File with 10 numbers
+        run: |
+          python3 find_lowest_number.py test_data/test1_input.txt test1_actual.txt
+          diff test1_actual.txt test_data/test1_expected.txt
+
+      - name: Test 2 - File with 1 number
+        run: |
+          python3 find_lowest_number.py test_data/test2_input.txt test2_actual.txt
+          diff test2_actual.txt test_data/test2_expected.txt
+
+      - name: Test 3 - Blank file
+        run: |
+          python3 find_lowest_number.py test_data/test3_input.txt test3_actual.txt
+          diff test3_actual.txt test_data/test3_expected.txt
